@@ -6,6 +6,8 @@ image = cv2.imread("prescription.png")
 
 # Convert to grayscale
 gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
+if image is None:
+    raise FileNotFoundError("prescription.png not found")
 
 # Remove noise
 gray = cv2.GaussianBlur(gray, (5, 5), 0)
